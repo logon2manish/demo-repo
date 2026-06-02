@@ -10,8 +10,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print message
-        run: echo "Hello World!"
+      - run: echo "Hello World!"
+      - run: echo "Test2"
+      - run: echo "Test3"
+        
   test:
     runs-on: ubuntu-latest
     needs: build

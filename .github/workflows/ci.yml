@@ -14,13 +14,13 @@ jobs:
         run: echo "Hello World!"
   test:
     runs-on: ubuntu-latest
-
+    needs: build
     steps:
       - name: Print message
         run: echo "Hello World!"
   deploy:
     runs-on: ubuntu-latest
-
+    needs: test
     steps:
       - name: Print message
         run: echo "Hello World!"

@@ -25,6 +25,7 @@ jobs:
         run: echo "Hello World!"
   deploy:
     runs-on: ubuntu-latest
+    environment: production
     needs: test
     steps:
       - name: Print message

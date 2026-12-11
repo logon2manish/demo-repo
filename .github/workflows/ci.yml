@@ -6,17 +6,29 @@ on:
       - main
 
 jobs:
-  build:
+  fetch:
+    name: Fetching repo
     runs-on: ubuntu-latest
     steps:
-      - name: Fetching repo
-        run: echo "Fetching repo"
+      - run: echo "Fetching repo"
 
-      - name: Building
-        run: echo "Building"
+  build:
+    name: Building
+    runs-on: ubuntu-latest
+    needs: fetch
+    steps:
+      - run: echo "Building"
 
-      - name: Testing
-        run: echo "Testing"
+  test:
+    name: Testing
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - run: echo "Testing"
 
-      - name: Deployment
-        run: echo "Deployment"
+  deploy:
+    name: Deployment
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - run: echo "Deployment"

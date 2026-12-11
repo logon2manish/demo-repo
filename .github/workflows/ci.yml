@@ -10,7 +10,17 @@ jobs:
     name: Fetching repo
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Fetching repo"
+      - name: Fetching repo
+        run: echo "Fetching from repo 1"
+
+      - name: Fetching repo
+        run: echo "Fetching from repo 2"
+        
+      - name: Fetching repo
+        run: echo "Fetching from repo 3"
+
+      - name: Fetching repo
+        run: echo "Fetching from repo 4"
 
   build:
     name: Building

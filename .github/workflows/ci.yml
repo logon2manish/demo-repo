@@ -7,26 +7,16 @@ on:
 
 jobs:
   build:
-    name: Build - ${{ matrix.target }}
     runs-on: ubuntu-latest
+    steps:
+      - name: Fetching repo
+        run: echo "Fetching repo"
 
-    strategy:
-      matrix:
-        target: [Test1, Test2, Test3]
+      - name: Building
+        run: echo "Building"
 
-    steps:
-      - run: echo "Building ${{ matrix.target }}"
-      
-  test:
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Print message
-        run: echo "Hello World!"
-  deploy:
-    runs-on: ubuntu-latest
-    environment: production
-    needs: test
-    steps:
-      - name: Print message
-        run: echo "Hello World!"
+      - name: Testing
+        run: echo "Testing"
+
+      - name: Deployment
+        run: echo "Deployment"

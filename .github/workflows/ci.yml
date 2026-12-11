@@ -6,30 +6,46 @@ on:
       - main
 
 jobs:
-  fetch:
+  fetch_1:
     name: Fetching repo
     runs-on: ubuntu-latest
     steps:
-      - name: Fetching repo
-        run: echo "Fetching from repo 1"
+      - run: echo "Fetching repo"
 
-      - name: Fetching repo
-        run: echo "Fetching from repo 2"
-        
-      - name: Fetching repo
-        run: echo "Fetching from repo 3"
+  fetch_2:
+    name: Fetching repo
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Fetching repo"
 
-      - name: Fetching repo
-        run: echo "Fetching from repo 4"
+  fetch_3:
+    name: Fetching repo
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Fetching repo"
 
   build:
     name: Building
     runs-on: ubuntu-latest
-    needs: fetch
+    needs: [fetch_1, fetch_2, fetch_3]
     steps:
       - run: echo "Building"
 
-  test:
+  test_1:
+    name: Testing
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - run: echo "Testing"
+
+  test_2:
+    name: Testing
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - run: echo "Testing"
+
+  test_3:
     name: Testing
     runs-on: ubuntu-latest
     needs: build
@@ -39,6 +55,6 @@ jobs:
   deploy:
     name: Deployment
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test_1, test_2, test_3]
     steps:
       - run: echo "Deployment"
